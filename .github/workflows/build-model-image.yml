@@ -45,6 +45,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set lowercase owner
+        run: echo "OWNER=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
@@ -53,4 +56,4 @@ jobs:
           push: true
           build-args: |
             MODEL_NAME=${{ github.event.inputs.model_name }}
-          tags: ghcr.io/${{ github.repository_owner }}/worker-vllm:${{ github.event.inputs.image_tag }}
+          tags: ghcr.io/${{ env.OWNER }}/worker-vllm:${{ github.event.inputs.image_tag }}
